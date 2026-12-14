@@ -371,6 +371,6 @@ $("#brief").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const text = `Hi Rudra, I'm ${f.get("who")}.\nI need: ${f.get("kind")}${f.get("msg") ? `\n${f.get("msg")}` : ""}`;
-  window.open(`https://wa.me/918609397650?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  window.open(`https://wa.me/917063062326?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 $("#yr").textContent = new Date().getFullYear();
