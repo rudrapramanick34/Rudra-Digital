@@ -32,6 +32,7 @@
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#services">Services</a>
+    <a href="#rates">Rates</a>
     <a href="#about">About</a>
     <a href="#web">Websites</a>
   </nav>
@@ -140,6 +141,27 @@
     </dl>
     <a class="btn line" href="assets/rudra-resume.jpg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>View my resume</a>
   </div>
+</section>
+
+<section id="rates">
+  <div class="words">
+    <h2>Video editing rates.</h2>
+    <p id="rates-note">Every project is quoted from your footage, so you only pay for what the video needs. Send it over and I'll reply with a price.</p>
+  </div>
+  <ul>
+    <li><b>Reel or short</b><span>Motion graphics, captions, sound</span><em data-in="from ₹1,000 per reel">Quote on request</em></li>
+    <li><b>YouTube video</b><span>Cut, motion graphics, colour</span><em>Quote on request</em></li>
+    <li><b>Motion graphics video</b><span>Explainers and animated edits</span><em>Quote on request</em></li>
+  </ul>
+  <script>
+    (function(){
+      try{
+        var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+        if(tz!=="Asia/Kolkata"&&tz!=="Asia/Calcutta")return;
+        document.querySelectorAll("#rates em[data-in]").forEach(function(e){e.textContent=e.dataset.in});
+      }catch(e){}
+    })();
+  </script>
 </section>
 
 <section id="web">
