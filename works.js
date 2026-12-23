@@ -28,6 +28,13 @@ window.WORKS = [
     drive: "1Uf23L49cbYmVemkrXIir95esA8awE6Bd"
   },
   {
+    title: "Portfolio reel",
+    note: "Short-form, SaaS and documentary style",
+    type: "motion", shape: "tall",
+    poster: "assets/posters/portfolio.webp",
+    video: "assets/videos/portfolio.mp4"
+  },
+  {
     title: "Before and after",
     note: "Raw shot against the final frame",
     type: "colour", shape: "tall",
