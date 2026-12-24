@@ -288,7 +288,6 @@ $$(".chips button").forEach((b) => b.addEventListener("click", () => {
   $$(".chips button").forEach((x) => x.setAttribute("aria-pressed", x === b));
   build(b.dataset.type);
 }));
-$("#drive").href = window.DRIVE_FOLDER;
 build("all");
 
 /* ================================ player ================================ */
@@ -301,20 +300,8 @@ function load(i) {
   $("#pnote").textContent = w.note;
   screenEl.textContent = "";
   screenEl.style.setProperty("--r", w.shape === "tall" ? 9 / 16 : 16 / 9);
-  let el;
-  if (w.video) {
-    el = add(screenEl, "video");
-    Object.assign(el, { src: w.video, controls: true, autoplay: true, playsInline: true, poster: w.poster || "" });
-  } else {
-    el = document.createElement("iframe");
-    el.src = `https://drive.google.com/file/d/${w.drive}/preview`;
-    el.allow = "autoplay; fullscreen";
-    el.title = w.title;
-    screenEl.append(el);
-  }
-  const d = $("#pdrive");
-  d.style.visibility = w.drive && !w.video ? "visible" : "hidden";
-  d.href = `https://drive.google.com/file/d/${w.drive}/view`;
+  const el = add(screenEl, "video");
+  Object.assign(el, { src: w.video, controls: true, autoplay: true, playsInline: true, poster: w.poster || "" });
 }
 function open(i, from = shown) {
   list = from;

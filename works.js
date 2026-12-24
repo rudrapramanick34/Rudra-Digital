@@ -8,16 +8,11 @@
      type    "edit" | "motion" | "colour" | "design"   (used by the filter)
      shape   "tall" (9:16) | "wide" (16:9)
      poster  image shown on the card (leave out to get a drawn graphic)
-     drive   Google Drive file id  -> plays in the Drive player, inside the site
-     video   path to your own file -> plays directly on the site
+     video   path to the file, inside assets/videos/
 
-   LATER, to host a video on the site itself, put the file in
-   assets/videos/ and add a "video" line. It wins over "drive":
-     video: "assets/videos/colour-grading.mp4",
-   Keep each file under 100 MB (GitHub's limit); 1080p H.264 MP4 is best.
+   Export as H.264 MP4 (not HEVC/H.265: many browsers cannot play it).
+   1080p is best. Keep each file under 100 MB (GitHub's limit).
    ===================================================================== */
-
-window.DRIVE_FOLDER = "https://drive.google.com/drive/folders/1Obxfg-nqPS6zwcynbLM6gUnk5LnUWbpV";
 
 window.WORKS = [
   {
@@ -25,7 +20,7 @@ window.WORKS = [
     note: "Graded in DaVinci Resolve",
     type: "colour", shape: "wide",
     poster: "assets/posters/3.webp",
-    drive: "1Uf23L49cbYmVemkrXIir95esA8awE6Bd"
+    video: "assets/videos/colour-grading.mp4"
   },
   {
     title: "Portfolio reel",
@@ -35,69 +30,90 @@ window.WORKS = [
     video: "assets/videos/portfolio.mp4"
   },
   {
+    title: "Info edit",
+    note: "Fast facts with animated type and charts",
+    type: "motion", shape: "wide",
+    poster: "assets/posters/info-edit.webp",
+    video: "assets/videos/info-edit.mp4"
+  },
+  {
+    title: "Full potential",
+    note: "Film edit with 3D titles",
+    type: "edit", shape: "wide",
+    poster: "assets/posters/full-potential-edit.webp",
+    video: "assets/videos/full-potential-edit.mp4"
+  },
+  {
+    title: "Sound design",
+    note: "Film edit built around its sound",
+    type: "edit", shape: "wide",
+    poster: "assets/posters/sound-design.webp",
+    video: "assets/videos/sound-design.mp4"
+  },
+  {
     title: "Before and after",
     note: "Raw shot against the final frame",
     type: "colour", shape: "tall",
     poster: "assets/posters/2.webp",
-    drive: "1LsM9W62YGS1LQ1CE1EOy7SLbfuHaHt44"
+    video: "assets/videos/before-after.mp4"
   },
   {
     title: "Paid motion graphics",
     note: "Commissioned by a client",
     type: "motion", shape: "tall",
-    drive: "1b2rowjdYtFByPz9mslpsF11JdL6k2hKZ"
+    video: "assets/videos/paid-motion-graphics.mp4"
   },
   {
     title: "Night edit",
     note: "Cut in DaVinci Resolve",
     type: "edit", shape: "wide",
     poster: "assets/posters/8.webp",
-    drive: "1RCk9V6BGEHEg93O5pOgOSKWEKOJ_BgIj"
+    video: "assets/videos/night-edit.mp4"
   },
   {
     title: "Shot and edited",
     note: "My own footage, start to finish",
     type: "edit", shape: "tall",
     poster: "assets/posters/10.webp",
-    drive: "1grrm6q8n3SXtup9VDXYjrwddDX0g27W5"
+    video: "assets/videos/shot-and-edited.mp4"
   },
   {
     title: "Motion graphics",
     note: "Animated type in DaVinci Resolve",
     type: "motion", shape: "wide",
-    drive: "1p-xrFaFFTL1YZ5zc7N9WjdNOicb11A-v"
+    video: "assets/videos/motion-graphics.mp4"
   },
   {
     title: "Travel edit",
     note: "Titles that sit behind the subject",
     type: "edit", shape: "wide",
     poster: "assets/posters/9.webp",
-    drive: "1a3zFQwADUxNyJ8hRnlJtroOmRQeW8pkW"
+    video: "assets/videos/travel-edit.mp4"
   },
   {
     title: "Poster design one",
     note: "Design process, screen to finish",
     type: "design", shape: "tall",
     poster: "assets/posters/5.webp",
-    drive: "1iZJvfb5VujE7HQUoHFH9N4VRjZ9gSo6M"
+    video: "assets/videos/poster-design-one.mp4"
   },
   {
     title: "Resolve edit",
     note: "Cut in DaVinci Resolve",
     type: "edit", shape: "wide",
-    drive: "1j3ulmCcw1wpTLN38S7jI0ZWMJi60WckP"
+    video: "assets/videos/resolve-edit.mp4"
   },
   {
     title: "Poster design two",
     note: "Design process, screen to finish",
     type: "design", shape: "tall",
     poster: "assets/posters/6.webp",
-    drive: "1Pc6H8YyLf7XVzbu95Fip9ml6mK257sdg"
+    video: "assets/videos/poster-design-two.mp4"
   },
   {
     title: "Practice cut",
     note: "Trying ideas in DaVinci Resolve",
     type: "edit", shape: "wide",
-    drive: "1-TgTQ4qH_pfPvR8fsZM4IfkYm8806dzD"
+    video: "assets/videos/practice-cut.mp4"
   }
 ];
