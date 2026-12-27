@@ -1,5 +1,7 @@
 import * as T from "three";
 import { buildCamera, studio } from "./camera.js";
+import { editor, dock } from "./editor.js";
+import { pricing } from "./pricing.js";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -325,17 +327,15 @@ $("#playba").onclick = () => open(ba, works);
 /* ============================ smaller pieces ============================ */
 $("#cut").addEventListener("input", (e) => $("#split").style.setProperty("--cut", e.target.value + "%"));
 
-const clips = $$(".timeline li"), tl = $(".timeline"), nav = $("#nav"), wa = $("#wa"), contact = $("#contact");
+const nav = $("#nav"), wa = $("#wa"), contact = $("#contact");
+// the floating button steps aside for sections with their own controls
+const busy = ["#editor", ".two", ".quotes", "#web ul"].map($);
 let lastY = scrollY;
 const onScroll = () => {
-  const r = tl.getBoundingClientRect();
-  if (!calm && r.bottom > 0 && r.top < innerHeight) {
-    const t = (innerHeight / 2 - (r.top + r.height / 2)) / innerHeight;
-    clips.forEach((c, i) => c.style.setProperty("--s", `${(t * (i % 2 ? 1 : -1) * (12 + i * 2)).toFixed(2)}vw`));
-  }
   const past = stage.getBoundingClientRect().bottom < innerHeight * 0.5;
-  nav.classList.toggle("away", past && scrollY > lastY + 2 ? true : past && Math.abs(scrollY - lastY) <= 2 ? nav.classList.contains("away") : false);
-  wa.classList.toggle("on", $("#work").getBoundingClientRect().bottom < innerHeight * 0.6 && contact.getBoundingClientRect().top > innerHeight * 0.8);
+  const ed = $("#editor").getBoundingClientRect(), editing = ed.top < 60 && ed.bottom > innerHeight * 0.5; // the editor has its own top bar
+  nav.classList.toggle("away", editing || past && scrollY > lastY + 2 ? true : past && Math.abs(scrollY - lastY) <= 2 ? nav.classList.contains("away") : false);
+  wa.classList.toggle("on", $("#work").getBoundingClientRect().bottom < innerHeight * 0.6 && contact.getBoundingClientRect().top > innerHeight * 0.8 && !busy.some((e) => { const b = e.getBoundingClientRect(); return b.top < innerHeight && b.bottom > innerHeight - 90; }));
   lastY = scrollY;
 };
 addEventListener("scroll", onScroll, { passive: true });
@@ -361,3 +361,8 @@ $("#brief").addEventListener("submit", (e) => {
   window.open(`https://wa.me/917063062326?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 $("#yr").textContent = new Date().getFullYear();
+
+const travel = works.findIndex((w) => /travel-edit/.test(w.video));
+editor({ calm, play: () => open(travel, works) });
+pricing(calm);
+dock();
